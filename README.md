@@ -1,7 +1,7 @@
 git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
-git: error: couldn't create cache file '/tmp/xcrun_db-zIjIaOvF' (errno=Operation not permitted)
+git: error: couldn't create cache file '/tmp/xcrun_db-ev3NOylD' (errno=Operation not permitted)
 git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
-git: error: couldn't create cache file '/tmp/xcrun_db-MowAvdJW' (errno=Operation not permitted)
+git: error: couldn't create cache file '/tmp/xcrun_db-dNjmTSwB' (errno=Operation not permitted)
 # pygabidulin
 
 `pygabidulin` is a lightweight implementation of binary Gabidulin rank-metric
