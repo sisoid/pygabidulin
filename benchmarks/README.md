@@ -16,3 +16,6 @@ When `sage` is absent, the command prints Python timings and says explicitly
 that the Sage side was not measured. Timings are highly machine-dependent;
 record the CPU, Python version, Sage version, and repeat count when publishing
 results.
+
+The first reproducible CI run is recorded in
+[`results/sage-10.8-github-actions.md`](results/sage-10.8-github-actions.md).
