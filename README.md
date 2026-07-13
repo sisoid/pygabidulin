@@ -53,12 +53,55 @@ The initial API deliberately matches the MATLAB implementation:
 - internally, each matrix column is one symbol in GF(2^n);
 - matrix row 0 is the coefficient of `1`, row 1 of `x`, and so forth.
 
+## Visual walkthrough
+
+[`notebooks/errors_and_erasures.ipynb`](notebooks/errors_and_erasures.ipynb)
+shows a systematic codeword, an unknown rank-one error, both known erasure
+spaces, and the decoded result as binary-matrix heatmaps. The deterministic
+example lies exactly on the boundary `2t + v + l = n - k` and is stored with
+its executed outputs.
+
+Install the notebook dependencies and run it again with:
+
+```bash
+python -m pip install -e '.[notebook]'
+jupyter nbconvert --to notebook --execute --inplace \
+  notebooks/errors_and_erasures.ipynb
+```
+
+## SageMath validation
+
+The project contains an independent SageMath reconstruction of the same
+finite field, Moore parity-check matrix, systematic generator, encoded
+symbols, and syndrome. Three deterministic cases are compared exactly:
+
+```bash
+python validation/cross_validate.py
+```
+
+The test skips locally if `sage` is unavailable. GitHub Actions runs it in a
+SageMath 10.8 container, so the reference check remains part of CI. See
+[`validation/README.md`](validation/README.md) for the representation details.
+
+## Benchmarks
+
+The benchmark harness measures warm-run medians for encoding and rank-one
+error decoding. With SageMath on `PATH`, it adds the public Sage Gao decoder
+for the same `(n, k)` cases:
+
+```bash
+python benchmarks/compare.py --repeat 7
+```
+
+The two packages expose different encoders (systematic versus evaluation), so
+the result compares complete public implementations rather than individual
+identical operations. See [`benchmarks/README.md`](benchmarks/README.md).
+
 ## Roadmap
 
 - Replace exhaustive root enumeration with polynomial-time linear algebra.
 - Support general code length `n <= m` over GF(2^m).
 - Generalize the base field from GF(2) to GF(q).
-- Add cross-validation and benchmarks against SageMath.
 
 ## Algorithm notes
 

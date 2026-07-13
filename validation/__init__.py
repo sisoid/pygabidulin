@@ -1,0 +1,1 @@
+"""External reference validation helpers."""

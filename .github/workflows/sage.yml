@@ -1,0 +1,19 @@
+name: SageMath cross-validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sage:
+    runs-on: ubuntu-latest
+    container: sagemath/sagemath:10.8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install project and test dependencies
+        run: sage -pip install -e '.[test]'
+      - name: Compare with SageMath
+        run: sage -python -m pytest tests/test_sage_cross_validation.py -v
+      - name: Benchmark against the Gao decoder
+        run: sage -python benchmarks/compare.py --sage sage --repeat 5
