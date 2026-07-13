@@ -8,7 +8,10 @@ on:
 jobs:
   sage:
     runs-on: ubuntu-latest
-    container: sagemath/sagemath:10.8
+    container:
+      image: sagemath/sagemath:10.8
+      # The image's default UID cannot write GitHub's mounted runner temp dir.
+      options: --user 0
     steps:
       - uses: actions/checkout@v4
       - name: Install project and test dependencies
